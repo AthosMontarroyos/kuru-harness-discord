@@ -1,0 +1,31 @@
+{
+  "name": "kuru-harness-discord",
+  "version": "0.1.0",
+  "description": "Toolkit MCP de moderação para Discord, para qualquer agente de IA",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "kuru-harness-discord": "dist/mcp/server.js" },
+  "main": "dist/core/index.js",
+  "exports": { ".": "./dist/core/index.js" },
+  "files": ["dist", "knowledge", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/mcp/server.ts",
+    "start": "node dist/mcp/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.6.3",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "discord-api-types": "^0.38.62",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
